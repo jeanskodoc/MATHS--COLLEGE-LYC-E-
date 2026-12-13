@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathématiques au CEG Massedena</title>
+<style>
+:root{color-scheme:light;--fond:#f7f9fc;--carte:#fff;--texte:#17233b;--lien:#1b55b5;--trait:#cdd8ea}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--fond:#111827;--carte:#1b2537;--texte:#e8eefb;--lien:#8fb8ff;--trait:#34435f}}
+body{margin:0 auto;max-width:56rem;padding:1rem;background:var(--fond);color:var(--texte);font:1rem/1.5 system-ui,sans-serif}
+a{color:var(--lien)}
+nav{display:flex;flex-wrap:wrap;gap:.8rem;margin:.8rem 0}
+input{width:100%;box-sizing:border-box;padding:.7rem;font:inherit;background:var(--carte);color:var(--texte);border:1px solid var(--trait);border-radius:6px}
+h2{border-bottom:3px solid var(--lien);margin-top:2rem}
+details{background:var(--carte);border:1px solid var(--trait);border-radius:6px;padding:.5rem .8rem;margin:.4rem 0}
+summary{cursor:pointer;font-weight:600}
+</style>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b55b5'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white'%3Eπ%3C/text%3E%3C/svg%3E">
+</head>
+<body class="verrou">
+<style>
+body.verrou>*:not(#verrou){display:none!important}
+#verrou{display:none;max-width:22rem;margin:12vh auto;padding:1.2rem;background:var(--carte);border:1px solid var(--trait);border-radius:8px}
+body.verrou #verrou{display:block}
+#verrou input{margin:.3rem 0 .8rem;width:100%}
+</style>
+<form id="verrou">
+<h1>Accès réservé</h1>
+<label>Identifiant<input id="ident" autocomplete="off" required></label>
+<label>Mot de passe<input id="mdp" type="password" autocomplete="off" required></label>
+<button>Se connecter</button>
+<p id="erreur" role="alert"></p>
+</form>
+<h1>Mathenpoche : sommaire 6ème à 3ème</h1>
+<p>Index des chapitres avec liens vers le site de Sésamath. Une connexion Internet est nécessaire pour ouvrir les ressources.</p>
+<input id="q" type="search" placeholder="Rechercher une notion (ex. : Thalès, fraction)" aria-label="Rechercher une notion">
+<nav id="menu"></nav>
+<main id="contenu"></main>
+<h2>Autres pages du site</h2>
+<nav id="autres"></nav>
+<p>Devoirs de fin de chapitre archivés (anciens programmes) : <a href="https://ressources.sesamath.net/coll_docs/DS_mathenpoche.zip">sujets</a>, <a href="https://ressources.sesamath.net/coll_docs/DS_mathenpoche_reponses.zip">corrections</a>.</p>
+<script>
+const D={
+sixieme:["Sixième",`*Nombres et calculs
+Nombres entiers et décimaux|Nombres entiers (rappels)~Écriture décimale, fraction décimale~Demi-droite graduée~Comparer, ranger~Encadrer, intercaler~Arrondir
+Division euclidienne, divisibilité|Multiples et diviseurs~Effectuer une division euclidienne~Critères de divisibilité
+Opérations|Nombres entiers~Multiplier et diviser par 0,1 ou 10~Additionner, soustraire des décimaux~Multiplier des décimaux~Diviser un décimal par un entier~Toutes opérations~Ordre de grandeur~Calculer astucieusement~Résoudre un problème
+Calcul mental|Multiplier ou diviser par 10 ou 0,1~Autres exercices interactifs~Ressources Calcul@tice
+Fractions|Fraction partage~Quotient~Valeur d'une fraction~Demi-droite graduée~Fractions égales~Prendre une proportion~Prendre un pourcentage
+Proportionnalité|Agrandissement et réduction
+*Organisation et gestion de données
+Proportionnalité|Reconnaître une situation~Trouver des valeurs
+Tableaux, diagrammes, graphiques|Tableaux~Graphiques et diagrammes
+*Espace et géométrie
+Bases de la géométrie plane|Droite, demi-droite, segment~Alignement, appartenance, intersection~Longueur, milieu~Cercle~Distances~Angle
+Parallèles et perpendiculaires|Position relative~Perpendiculaires~Parallèles~Propriétés
+Triangles|Vocabulaire~Angles~Constructions
+Quadrilatères|Vocabulaire~Diagonales~Constructions
+Symétrie axiale|Définition~Dans un quadrillage~Avec l'équerre~Au compas~Propriétés~Axe de symétrie~Figures usuelles
+Médiatrice, bissectrice|Médiatrice à l'équerre~Médiatrice au compas~Bissectrice au rapporteur~Bissectrice au compas
+Espace|Vocabulaire~Perspective cavalière~Patron
+Je m'évalue|Programme de construction
+*Grandeurs et mesures
+Durées|Conversions et calculs
+Angles|Nommer un angle~Nature~Mesurer~Construire
+Périmètres|Par comptage~Conversions~Polygones~Longueur d'un cercle
+Aires|Pavage~Conversions~Polygones~Disque~Autres calculs~Formulaires
+Périmètres et aires|Exercices
+Volumes|Par comptage~Conversions~Cube et pavé droit
+*Algorithmique et programmation
+Je m'évalue|Utiliser un bloc~Réaliser un objectif~Boucle~Tracé~Calculs
+*Utiliser un tableur
+Je m'évalue|Tableur`],
+cinquieme:["Cinquième",`*Nombres et calculs
+Nombres décimaux|Diviser par 0,1 ; 0,01~Ordre de grandeur~Calculer une expression~Expression fractionnaire~Je m'évalue
+Nombres relatifs, priorités|Définition~Comparer~Additionner~Soustraire~Simplifier une somme~Distances~Priorités opératoires~Je m'évalue
+Nombres rationnels|Quotient~Fractions égales~Simplifier~Comparer~Additionner, soustraire~Multiplier~Je m'évalue
+Nombres entiers|Critères de divisibilité~Division euclidienne~Je m'évalue
+La lettre et le signe égal|Exprimer en fonction de x~Conventions d'écriture~Somme algébrique~Valeur d'une expression~Tester une égalité ou inégalité~Je m'évalue
+Calcul littéral|Calculer~Factoriser~Développer~Je m'évalue
+Équations, inéquations|Résoudre une équation
+*Organisation et gestion de données
+Proportionnalité|Grandeurs liées par une formule~Tableau de proportionnalité~Pourcentage~Échelle~Je m'évalue
+Statistique et probabilité|Effectif et fréquence~Représenter des données~Moyenne~Probabilité~Je m'évalue
+*Grandeurs et mesures
+Grandeurs et mesures|Aires~Volumes~Grandeurs composées~Je m'évalue
+*Espace et géométrie
+Angles et triangles|Inégalité triangulaire~Construire un triangle~Médiatrices~Hauteurs~Angles et droites~Somme des angles~Je m'évalue
+Transformations, parallélogrammes|Symétrie centrale~Parallélogramme~Je m'évalue
+Repérage|Droite graduée~Repère du plan~Je m'évalue
+Espace|Prisme droit~Cylindre~Je m'évalue
+*Algorithmique et programmation
+Je m'évalue|Variables~Tracé~Programme de calcul
+*Utiliser un tableur
+Je m'évalue|Exercices interactifs`],
+quatrieme:["Quatrième",`*Nombres et calculs
+Nombres décimaux|Ordre de grandeur
+Nombres relatifs|Additionner et soustraire~Simplifier une somme~Multiplier~Diviser~Quatre opérations~Je m'évalue
+Nombres rationnels|Nature d'un nombre~Fractions égales~Simplifier~Comparer~Additionner, soustraire~Multiplier
+Puissances|Exposant positif~Exposant négatif~Signe~Calculer~Puissances de 10~Calculer avec les puissances de 10~Notation scientifique~Comparer~Calculer en notation scientifique~Je m'évalue~Pour aller plus loin
+Nombres entiers|Nombres premiers~Utiliser les nombres premiers
+La lettre et le signe égal|En fonction de x~Simplifier un produit~Réduire une somme~Supprimer des parenthèses~Valeur d'une expression~Égalité vraie ou non~Je m'évalue
+Calcul littéral|Factoriser~Développer~Réduire~Je m'évalue
+Équations, inéquations|Équation du 1er degré~Résoudre un problème~Je m'évalue
+*Organisation et gestion de données
+Proportionnalité, diagrammes|Repérer la proportionnalité~Problèmes~Pourcentage~Diagrammes~Je m'évalue
+Statistique et probabilité|Effectif, fréquence~Moyenne~Médiane, étendue~Probabilité~Je m'évalue
+Fonctions|Déterminer une fonction~Représenter une fonction
+*Grandeurs et mesures
+Calcul de surfaces|Formule~Exercices corrigés~Entraîne-toi
+Calculs de volume|Formule~Cône~Pyramide~Calculer un volume
+Agrandissements et réductions|Sections
+Grandeurs composées|Vitesse~Autres grandeurs
+Je m'évalue|QCM~Synthèse
+*Espace et géométrie
+Angles et triangles|Construction de triangles
+Transformation et parallélogramme|Translation~Triangles égaux~Je m'évalue
+Triangles rectangles|Racines carrées~Théorème de Pythagore~Réciproque de Pythagore~Je m'évalue
+Triangles et proportionnalité|Théorème de Thalès~Réciproque de Thalès~Agrandissement, réduction~Cosinus~Je m'évalue
+Repérage|Dans l'espace~Je m'évalue
+Espace|Solides~Pyramide~Cône~Je m'évalue
+*Algorithmique et programmation
+Je m'évalue|Variables~Instructions conditionnelles~Boucles
+*Utiliser un tableur
+Je m'évalue|Entrer une formule`],
+troisieme:["Troisième",`*Nombres et calculs
+Nombres rationnels|Additionner, soustraire~Multiplier~Diviser~Calculer~Je m'évalue
+Nombres entiers|Nombre premier~Décomposition en facteurs premiers~Fraction irréductible
+Calcul littéral|Développer~Réduire~Factoriser~Je m'évalue
+Équations, inéquations|Équation du 1er degré~Équation produit~Résoudre un problème~Je m'évalue
+*Organisation et gestion de données
+Proportionnalité|Pourcentages~Taux d'évolution~Je m'évalue
+Statistique et probabilité|Moyenne~Médiane, étendue~Probabilité~Je m'évalue
+Fonctions|Déterminer une fonction~Image~Antécédent~Tableau de valeurs~Représentation graphique~Linéaires et affines~Je m'évalue
+*Grandeurs et mesures
+Calculs de volume|Boule et sphère~Je m'évalue
+Grandeurs composées|Vitesse, grandeurs quotients~Je m'évalue
+*Espace et géométrie
+Transformations|Rotation~Homothétie~Triangles égaux~Je m'évalue
+Triangles rectangles|Trigonométrie~Je m'évalue
+Triangles et proportionnalité|Théorème de Thalès~Réciproque de Thalès~Agrandir, réduire~Homothétie~Triangles semblables~Trigonométrie~Je m'évalue
+Repérage|Sur la sphère~Je m'évalue
+Espace|Sphère et boule~Je m'évalue
+*Algorithmique et programmation
+Introduction à la programmation|Méthodes
+Les variables|Méthodes~Exercices corrigés
+Les tests|Méthodes~Exercices corrigés
+Les boucles POUR|Méthodes~Exercices corrigés
+Les boucles TANT QUE|Méthodes~Exercices corrigés
+Les tableaux, les listes|Méthodes~Exercices corrigés
+Les fonctions|Méthodes~Exercices corrigés
+Je m'évalue|Variables~Instructions conditionnelles~Boucles~Les blocs
+*Utiliser un tableur
+Je m'évalue|Entrer une formule`]};
+const B="https://mathenpoche.sesamath.net/?page=";
+const lien=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+let h="",m="";
+for(const [k,[nom,txt]] of Object.entries(D)){
+  m+=`<a href="#${k}">${nom}</a>`;
+  h+=`<section><h2 id="${k}">${nom}</h2>`;
+  let d=0,c=0;
+  for(const l of txt.split("\n")){
+    if(l[0]=="*"){d++;c=0;h+=`<h3>${l.slice(1)}</h3>`;continue}
+    c++;const [t,s]=l.split("|"),id=`${k}_${d}_${c}`;
+    h+=`<details><summary>${t}</summary><ul>`+s.split("~").map((x,i)=>`<li>${lien(B+k+"#"+id+"_"+(i+1),x)}</li>`).join("")+"</ul></details>";
+  }
+  h+="</section>";
+}
+menu.innerHTML=m;contenu.innerHTML=h;
+autres.innerHTML=[["cm2","CM2"],["seconde","Seconde"],["secondepro","Seconde Pro"],["premiere","Première"],["terminale","Terminale"],["ceintures","Calcul mental"],["jeux","Jeux"],["construire","Instruments de géométrie"]].map(([p,n])=>lien(B+p,n)).join("");
+const norm=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+q.oninput=()=>{
+  const v=norm(q.value.trim());
+  document.querySelectorAll("#contenu details").forEach(e=>{
+    const titre=norm(e.firstChild.textContent).includes(v);
+    let n=0;
+    e.querySelectorAll("li").forEach(li=>{li.hidden=!(titre||norm(li.textContent).includes(v));if(!li.hidden)n++});
+    e.hidden=!n;e.open=!!v&&n>0;
+  });
+};
+</script>
+<style>
+.outil{margin-top:2rem}
+.outil input,.outil select{width:auto;max-width:100%;padding:.4rem}
+.outil label{display:inline-block;margin:.2rem .6rem .2rem 0}
+button{font:inherit;padding:.4rem .8rem;margin:.2rem;border:1px solid var(--lien);border-radius:6px;background:var(--carte);color:var(--lien);cursor:pointer}
+textarea{width:100%;box-sizing:border-box;height:18rem;background:var(--carte);color:var(--texte);border:1px solid var(--trait);font:.85rem monospace}
+li input{margin-right:.5rem}
+#barre{position:sticky;bottom:0;background:var(--fond);padding:.5rem 0;border-top:1px solid var(--trait)}
+</style>
+<section class="outil" id="devoir">
+<h2>Préparer un devoir en LaTeX</h2>
+<p>Cochez jusqu'à 10 notions dans le sommaire : chacune devient un exercice.</p>
+<label>Direction <input id="dr" value="Direction Régionale de Kara"></label>
+<label>Inspection <input id="ie" value="IESG Niamtougou"></label>
+<label>Établissement <input id="et" value="CEG MASSEDENA"></label>
+<label>Devoir N° <input id="num" value="01" size="3"></label>
+<label>Année <input id="an" value="2026-2027" size="10"></label>
+<label>Durée <input id="du" value="2 heures" size="9"></label>
+<label>Signature <input id="si" value="KOLA, Enseignant MATHS-PCT"></label>
+<ol id="choix"></ol>
+<button id="gen">Générer le code LaTeX</button><button id="cop">Copier</button><button id="tel">Télécharger .tex</button><button id="vider">Vider la sélection</button>
+<p id="etat" role="status"></p>
+<textarea id="tex" aria-label="Code LaTeX"></textarea>
+</section>
+<section class="outil" id="mental">
+<h2>Série de calcul mental</h2>
+<label>Type <select id="type">
+<option value="t">Tables de multiplication</option>
+<option value="r">Addition de relatifs</option>
+<option value="m">Produit de relatifs</option>
+<option value="d">Décimaux × 10, 100, 0,1</option>
+<option value="p">Priorités opératoires</option>
+</select></label>
+<button id="serie">10 nouvelles questions</button><button id="corr">Afficher les réponses</button>
+<ol id="qs"></ol>
+</section>
+<div id="barre"><a href="#devoir">Mon devoir (<span id="nb">0</span>)</a> · <a href="#mental">Calcul mental</a> · <button id="plier">Tout ouvrir / fermer</button> <a href="#">Haut</a></div>
+<script>
+const $=i=>document.getElementById(i);
+let sel=[];
+try{sel=JSON.parse(localStorage.getItem("mep_sel"))||[]}catch(e){}
+const cases=[];
+document.querySelectorAll("#contenu li").forEach(li=>{
+  const a=li.querySelector("a"),det=li.closest("details"),sec=li.closest("section");
+  const o={u:a.href,n:sec.querySelector("h2").textContent,c:det.querySelector("summary").textContent,t:a.textContent};
+  const b=document.createElement("input");b.type="checkbox";b.setAttribute("aria-label","Ajouter au devoir : "+o.t);
+  b.checked=sel.some(x=>x.u==o.u);
+  b.onchange=()=>{
+    if(b.checked&&sel.length>=10){b.checked=false;$("etat").textContent="Maximum 10 notions.";alerte();return}
+    sel=b.checked?[...sel,o]:sel.filter(x=>x.u!=o.u);maj();
+  };
+  li.prepend(b);cases.push([b,o]);
+});
+function alerte(){$("devoir").scrollIntoView()}
+function maj(){
+  $("nb").textContent=sel.length;
+  $("choix").innerHTML=sel.map(x=>`<li>${x.n} : ${x.c}, ${x.t}</li>`).join("");
+  try{localStorage.setItem("mep_sel",JSON.stringify(sel))}catch(e){}
+}
+const ech=s=>s.replace(/[&%$#_{}]/g,"\\$&");
+$("gen").onclick=()=>{
+  if(!sel.length){$("etat").textContent="Cochez d'abord au moins une notion.";return}
+  const n=sel.length,base=Math.floor(40/n),reste=40-base*n;
+  const v=i=>ech($(i).value);
+  const exos=sel.map((x,i)=>{
+    const pts=String((base+(i<reste?1:0))/2).replace(".",",");
+    return String.raw`\subsection*{Exercice ${i+1} : ${ech(x.t)} (${pts} points)}
+% Rédiger ici l'énoncé (${x.c})
+\vspace{1cm}
+`}).join("\n");
+  const classes=[...new Set(sel.map(x=>x.n))].join(", ");
+  $("tex").value=String.raw`\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2cm]{geometry}
+\begin{document}
+\noindent ${v("dr")}\hfill Année scolaire ${v("an")}\\
+${v("ie")}\hfill Classe : ${classes}\\
+${v("et")}\hfill Durée : ${v("du")}
+
+\begin{center}\Large\bfseries Devoir de mathématiques N°${v("num")}\end{center}
+\begin{center}(Noté sur 20 points)\end{center}
+
+${exos}
+\begin{flushright}${v("si")}\end{flushright}
+\end{document}
+`;
+  $("etat").textContent="Code prêt. Complétez les énoncés avant impression.";
+};
+$("cop").onclick=()=>{
+  $("tex").select();
+  let ok=false;try{ok=document.execCommand("copy")}catch(e){}
+  $("etat").textContent=ok?"Code copié.":"Copie impossible : sélectionnez le texte et copiez-le.";
+};
+$("tel").onclick=()=>{
+  if(!$("tex").value){$("etat").textContent="Générez d'abord le code.";return}
+  enregistrer("devoir.tex",$("tex").value,"text/plain;charset=utf-8");
+};
+$("vider").onclick=()=>{sel=[];cases.forEach(([b])=>b.checked=false);$("tex").value="";maj()};
+$("plier").onclick=()=>{const d=[...document.querySelectorAll("#contenu details")],o=d.some(x=>!x.open);d.forEach(x=>x.open=o)};
+const al=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const fr=x=>String(Math.round(x*1e6)/1e6).replace(".",",");
+const par=x=>x<0?`(${x})`:x;
+const G={
+  t:()=>{const a=al(2,9),b=al(2,9);return[`${a} × ${b}`,a*b]},
+  r:()=>{const a=al(-15,15),b=al(-15,15);return[`${par(a)} + ${par(b)}`,a+b]},
+  m:()=>{const a=al(-9,9),b=al(-9,9);return[`${par(a)} × ${par(b)}`,a*b]},
+  d:()=>{const a=al(1,999)/10,b=[10,100,.1][al(0,2)];return[`${fr(a)} × ${fr(b)}`,a*b]},
+  p:()=>{const a=al(2,20),b=al(2,9),c=al(2,9);return[`${a} + ${b} × ${c}`,a+b*c]}
+};
+let voir=false;
+function serie(){
+  voir=false;
+  $("qs").innerHTML=Array.from({length:10},()=>{const[q,r]=G[$("type").value]();return`<li>${q} = <b hidden>${fr(r)}</b></li>`}).join("");
+}
+$("serie").onclick=$("type").onchange=serie;
+$("corr").onclick=()=>{voir=!voir;document.querySelectorAll("#qs b").forEach(b=>b.hidden=!voir)};
+maj();serie();
+</script>
+<style>
+*{box-sizing:border-box}
+body{max-width:80rem;padding:clamp(.6rem,3vw,2rem);overflow-wrap:anywhere}
+h1{font-size:clamp(1.4rem,5vw,2.2rem)}
+#contenu section{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr));gap:.5rem;align-items:start}
+#contenu h2,#contenu h3{grid-column:1/-1;margin-bottom:0}
+#contenu details{margin:0;min-width:0}
+#contenu ul{padding-left:.5rem;list-style:none}
+#contenu li{padding:.35rem 0}
+li input[type=checkbox]{width:1.1rem;height:1.1rem;vertical-align:middle}
+summary{padding:.3rem 0}
+#barre{padding-bottom:calc(.5rem + env(safe-area-inset-bottom,0px))}
+@media(max-width:40rem){
+.outil label{display:block;margin:.5rem 0}
+.outil label input,.outil label select{display:block;width:100%}
+button{min-height:44px}
+}
+dialog{width:100%;height:100%;max-width:100%;max-height:100%;margin:0;padding:0;border:0;background:var(--carte);color:var(--texte)}
+dialog[open]{display:flex;flex-direction:column}
+#tete{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.5rem;border-bottom:1px solid var(--trait)}
+#titre{flex:1 1 10rem;min-width:0}
+#cadre{flex:1;width:100%;border:0;background:#fff}
+#aide{margin:0;padding:.3rem .5rem;font-size:.85rem}
+</style>
+<style>
+.acces{display:inline-block;margin-left:.6rem;padding:.3rem .8rem;border-radius:6px;background:var(--lien);color:var(--carte);text-decoration:none;font-size:.9rem}
+</style>
+<script>
+document.querySelectorAll("#contenu li").forEach(li=>{
+  const a=li.querySelector("a"),b=a.cloneNode();
+  b.className="acces";b.textContent="Ouvrir";
+  b.setAttribute("aria-label","Ouvrir : "+a.textContent);
+  li.append(b);
+});
+</script>
+<style>
+#entete{position:sticky;top:0;z-index:5;background:var(--fond);padding:.4rem 0;border-bottom:1px solid var(--trait)}
+#panneau{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem;max-height:70vh;overflow:auto;padding:.8rem;background:var(--carte);border:1px solid var(--trait);border-radius:6px}
+#panneau[hidden]{display:none}
+#panneau nav,#barre{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;margin:0;padding:0;position:static;border:0;background:none}
+#panneau a{display:inline-block;padding:.3rem 0}
+h2{scroll-margin-top:4rem}
+</style>
+<script>
+const entete=document.createElement("header");
+entete.id="entete";
+entete.innerHTML='<button id="bmenu" aria-expanded="false" aria-controls="panneau">☰ Menu</button><div id="panneau" hidden></div>';
+document.body.prepend(entete);
+$("autres").previousElementSibling.remove();
+[["Classes",$("menu")],["Outils",$("barre")],["Autres pages",$("autres")]].forEach(([nom,el])=>{
+  const g=document.createElement("div"),t=document.createElement("strong");
+  t.textContent=nom;
+  el.childNodes.forEach(n=>{if(n.nodeType==3)n.textContent=""});
+  g.append(t,el);$("panneau").append(g);
+});
+function ouvrir(o){$("panneau").hidden=!o;$("bmenu").setAttribute("aria-expanded",o)}
+$("bmenu").onclick=()=>ouvrir($("panneau").hidden);
+document.addEventListener("click",e=>{if(!e.target.closest("#bmenu")&&(e.target.closest("#panneau a")||!e.target.closest("#entete")))ouvrir(false)});
+document.addEventListener("keydown",e=>{if(e.key=="Escape")ouvrir(false)});
+</script>
+<style>
+#nav-int{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:var(--carte)}
+#nav-int[hidden]{display:none}
+#nav-int div{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.4rem}
+#nav-titre{flex:1 1 8rem;min-width:0}
+#nav-cadre{flex:1;width:100%;border:0;background:#fff}
+@media(min-width:64rem){
+#nav-int{left:45%;border-left:2px solid var(--lien)}
+body.lecture{margin:0;max-width:45%}
+}
+</style>
+<script>
+function fermerNav(){}
+</script>
+<section class="outil" id="notes">
+<h2>Notes de la classe</h2>
+<p>Une ligne par élève : Nom ; note sur 20.</p>
+<textarea id="liste" aria-label="Noms et notes"></textarea>
+<button id="calc-notes">Calculer</button><button id="csv">Télécharger CSV</button>
+<p id="bilan" role="status"></p><ol id="rangs"></ol>
+</section>
+<section class="outil" id="calculatrice">
+<h2>Calculatrice</h2>
+<input id="exp" aria-label="Calcul" placeholder="(3+4)×2^3"><button id="egal">=</button> <output id="res"></output>
+</section>
+<section class="outil" id="minuteur">
+<h2>Minuteur</h2>
+<label>Minutes <input id="min" type="number" min="1" value="120"></label>
+<button id="go">Démarrer</button><button id="stop">Arrêter</button>
+<p><strong id="temps" role="timer">00:00:00</strong></p>
+</section>
+<section class="outil" id="formules">
+<h2>Aide-mémoire</h2>
+<details><summary>Périmètres et aires</summary><p>Rectangle : P = 2(L + l), A = L × l<br>Triangle : A = base × hauteur ÷ 2<br>Cercle : P = 2πr ; disque : A = πr²</p></details>
+<details><summary>Volumes</summary><p>Pavé droit : L × l × h<br>Cylindre : πr²h<br>Pyramide ou cône : aire de la base × h ÷ 3<br>Boule : 4πr³ ÷ 3</p></details>
+<details><summary>Triangles</summary><p>Pythagore, rectangle en A : BC² = AB² + AC²<br>Thalès, M sur (AB), N sur (AC), (MN) // (BC) : AM/AB = AN/AC = MN/BC<br>cos = adjacent/hypoténuse ; sin = opposé/hypoténuse ; tan = opposé/adjacent</p></details>
+<details><summary>Calcul littéral et puissances</summary><p>(a + b)² = a² + 2ab + b²<br>(a − b)² = a² − 2ab + b²<br>(a + b)(a − b) = a² − b²<br>aᵐ × aⁿ = aᵐ⁺ⁿ ; (aᵐ)ⁿ = aᵐⁿ</p></details>
+</section>
+<script>
+[["notes","Notes de la classe"],["calculatrice","Calculatrice"],["minuteur","Minuteur"],["formules","Aide-mémoire"]].forEach(([i,n])=>{
+  const a=document.createElement("a");a.href="#"+i;a.textContent=n;$("barre").append(a);
+});
+try{$("liste").value=localStorage.getItem("mep_notes")||""}catch(e){}
+$("liste").oninput=()=>{try{localStorage.setItem("mep_notes",$("liste").value)}catch(e){}};
+function classement(){
+  const bons=[],faux=[];
+  $("liste").value.split("\n").filter(l=>l.trim()).forEach(l=>{
+    const[n,v=""]=l.split(";"),x=Number(v.trim().replace(",","."));
+    v.trim()&&x>=0&&x<=20?bons.push({n:n.trim(),x}):faux.push(l);
+  });
+  bons.sort((a,b)=>b.x-a.x);
+  bons.forEach((e,i)=>e.r=i&&e.x==bons[i-1].x?bons[i-1].r:i+1);
+  return{bons,faux};
+}
+$("calc-notes").onclick=()=>{
+  const{bons,faux}=classement(),n=bons.length;
+  $("bilan").textContent=(n?`Effectif : ${n}. Moyenne : ${fr((bons.reduce((s,e)=>s+e.x,0)/n).toFixed(2))}. Max : ${fr(bons[0].x)}. Min : ${fr(bons[n-1].x)}. Notes ≥ 10 : ${fr((bons.filter(e=>e.x>=10).length*100/n).toFixed(1))} %.`:"Aucune note valide.")+(faux.length?" Lignes ignorées : "+faux.join(" | "):"");
+  $("rangs").replaceChildren(...bons.map(e=>{const li=document.createElement("li");li.value=e.r;li.textContent=`${e.n} : ${fr(e.x)}`;return li}));
+};
+$("csv").onclick=()=>{
+  const t="\ufeffRang;Nom;Note\n"+classement().bons.map(e=>`${e.r};"${e.n.replace(/"/g,'""')}";${fr(e.x)}`).join("\n");
+  enregistrer("notes.csv",t,"text/csv;charset=utf-8");
+};
+function calculer(){
+  const s=$("exp").value.replace(/,/g,".").replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/\^/g,"**");
+  try{
+    if(!/^[\d.+\-*\/() ]+$/.test(s))throw 0;
+    const r=Function("return "+s)();
+    if(!Number.isFinite(r))throw 0;
+    $("res").textContent=fr(r);
+  }catch(e){$("res").textContent="Calcul non valide"}
+}
+$("egal").onclick=calculer;
+$("exp").onkeydown=e=>{if(e.key=="Enter")calculer()};
+let tic;
+$("go").onclick=()=>{
+  clearInterval(tic);
+  const fin=Date.now()+$("min").value*60000;
+  const maj2=()=>{
+    const s=Math.max(0,Math.ceil((fin-Date.now())/1000));
+    $("temps").textContent=s?[s/3600,s/60%60,s%60].map(x=>String(Math.floor(x)).padStart(2,"0")).join(":"):"Temps écoulé";
+    if(!s)clearInterval(tic);
+  };
+  maj2();tic=setInterval(maj2,500);
+};
+$("stop").onclick=()=>clearInterval(tic);
+</script>
+<script>
+document.getElementById("verrou").onsubmit=async e=>{
+  e.preventDefault();
+  const $=i=>document.getElementById(i);
+  try{
+    const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode($("ident").value.trim()+":"+$("mdp").value));
+    const h=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("");
+    if(h==="14dd1e9cb09d8d1338d64c66da184c9528a693c5ca0326730333b313e22310d3"){document.body.classList.remove("verrou");$("mdp").value=""}
+    else $("erreur").textContent="Identifiant ou mot de passe incorrect.";
+  }catch(x){$("erreur").textContent="Connexion impossible : ouvrez le fichier avec un navigateur récent."}
+};
+const sortie=document.createElement("button");
+sortie.textContent="Se déconnecter";
+sortie.onclick=()=>{document.body.classList.add("verrou");fermerNav()};
+document.getElementById("barre").append(sortie);
+</script>
+<style>
+#contenu .cycle{margin-top:2rem;padding:.5rem .8rem;border:0;border-radius:6px;background:var(--lien);color:var(--carte)}
+.niveaux{display:flex;flex-wrap:wrap;gap:.5rem}
+.niveaux a{padding:.6rem 1rem;border:1px solid var(--trait);border-radius:6px;background:var(--carte)}
+</style>
+<script>
+(()=>{
+  const main=document.getElementById("contenu"),menuC=document.getElementById("menu");
+  const titre=(id,t)=>{const h=document.createElement("h2");h.className="cycle";h.id=id;h.textContent=t;return h};
+  const acces=liste=>{const d=document.createElement("div");d.className="niveaux";d.innerHTML=liste.map(([p,n])=>lien(B+p,n)).join("");return d};
+  const primaire=[["cm2","CM2"]],lycee=[["seconde","Seconde"],["secondepro","Seconde Pro"],["premiere","Première"],["terminale","Terminale"]];
+  main.prepend(titre("primaire","Primaire"),acces(primaire),titre("college","Collège"));
+  main.append(titre("lycee","Lycée"),acces(lycee));
+  document.querySelectorAll("#autres a").forEach(a=>{if([...primaire,...lycee].some(([p])=>a.href===B+p))a.remove()});
+  menuC.innerHTML=[["primaire","Primaire"],["college","Collège"],["lycee","Lycée"]].map(([i,n])=>`<a href="#${i}"><b>${n}</b></a>`+(i=="college"?Object.entries(D).map(([k,[nom]])=>`<a href="#${k}">${nom}</a>`).join(""):"")).join("");
+})();
+</script>
+<style>
+body{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%22240%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%234a7bd0%22%20stroke-width%3D%222%22%20opacity%3D%22.18%22%3E%3Cpath%20d%3D%22M20%2090V30l80%2060zM20%2078h12v12%22/%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%2260%22%20r%3D%2234%22/%3E%3Cpath%20d%3D%22M180%2060l24-24M40%20170h50l20-30H60zM40%20170v40h50v-40M90%20210l20-30v-40%22/%3E%3C/g%3E%3Cg%20fill%3D%22%234a7bd0%22%20opacity%3D%22.2%22%20font-family%3D%22serif%22%20font-size%3D%2230%22%3E%3Ctext%20x%3D%22150%22%20y%3D%22150%22%3E%CF%80%3C/text%3E%3Ctext%20x%3D%22195%22%20y%3D%22205%22%3E%E2%88%9Ax%3C/text%3E%3Ctext%20x%3D%22120%22%20y%3D%2240%22%3E%E2%88%91%3C/text%3E%3Ctext%20x%3D%22140%22%20y%3D%22220%22%3Ea%C2%B2%3C/text%3E%3C/g%3E%3C/svg%3E");background-attachment:fixed}
+</style>
+<section class="outil" id="traceur">
+<h2>Traceur de fonctions</h2>
+<label>f(x) = <input id="fx" value="2x+1"></label><button id="tracer">Tracer</button>
+<p id="msg-fx" role="status"></p>
+<canvas id="graphe" width="600" height="600" style="max-width:100%;width:30rem;background:#fff;border:1px solid #999" role="img" aria-label="Courbe de la fonction, de -10 à 10"></canvas>
+</section>
+<section class="outil" id="convertisseur">
+<h2>Convertisseur d'unités</h2>
+<input id="val" value="1" size="8" aria-label="Valeur">
+<select id="grandeur" aria-label="Grandeur"><option value="1,m">Longueurs</option><option value="2,m²">Aires</option><option value="3,m³">Volumes</option></select>
+<select id="de" aria-label="De"></select> vers <select id="vers" aria-label="Vers"></select>
+<p><output id="conv"></output></p>
+</section>
+<section class="outil" id="pythagore">
+<h2>Pythagore</h2>
+<p>Triangle rectangle : remplissez exactement deux longueurs.</p>
+<label>Côté a <input id="pa" size="6"></label><label>Côté b <input id="pb" size="6"></label><label>Hypoténuse c <input id="pc" size="6"></label>
+<button id="pyt">Calculer</button><p><output id="res-pyt"></output></p>
+</section>
+<section class="outil" id="tirage">
+<h2>Tirage au sort</h2>
+<p>Choisit un élève dans la liste des notes (le nom suffit).</p>
+<button id="tirer">Tirer un élève</button><p><strong id="elu" role="status"></strong></p>
+</section>
+<script>
+(()=>{
+const el=i=>document.getElementById(i);
+const nb=v=>v.trim()===""?null:Number(v.replace(",","."));
+const txt=x=>String(Number(x.toPrecision(10))).replace(".",",");
+[["traceur","Traceur de fonctions"],["convertisseur","Convertisseur"],["pythagore","Pythagore"],["tirage","Tirage au sort"]].forEach(([i,n])=>{
+  const a=document.createElement("a");a.href="#"+i;a.textContent=n;el("barre").append(a);
+});
+function tracer(){
+  const c=el("graphe").getContext("2d"),px=x=>300+x*30,py=y=>300-y*30;
+  c.clearRect(0,0,600,600);c.lineWidth=1;c.fillStyle="#333";c.font="14px sans-serif";
+  for(let i=-10;i<=10;i++){
+    c.strokeStyle=i?"#ddd":"#333";c.beginPath();c.moveTo(px(i),0);c.lineTo(px(i),600);c.moveTo(0,py(i));c.lineTo(600,py(i));c.stroke();
+    if(i&&i%2==0){c.fillText(i,px(i)-6,315);c.fillText(i,305,py(i)+5)}
+  }
+  let s=el("fx").value.replace(/,/g,".").replace(/²/g,"^2");
+  el("msg-fx").textContent="";
+  try{
+    if(!/^[\dx.+\-*\/^() ]+$/.test(s))throw 0;
+    s=s.replace(/ /g,"").replace(/(\d|x|\))(?=x|\()/g,"$1*").replace(/(x|\d+(?:\.\d+)?|\([^()]*\))\^(\d+)/g,"Math.pow($1,$2)");
+    const f=Function("x","return "+s);
+    c.strokeStyle="#1b55b5";c.lineWidth=3;c.beginPath();
+    let leve=true;
+    for(let i=0;i<=600;i++){
+      const y=f((i-300)/30);
+      if(!Number.isFinite(y)||Math.abs(y)>20){leve=true;continue}
+      leve?c.moveTo(i,py(y)):c.lineTo(i,py(y));leve=false;
+    }
+    c.stroke();
+  }catch(e){el("msg-fx").textContent="Expression non valide. Exemple : x^2-4"}
+}
+el("tracer").onclick=tracer;
+el("fx").onkeydown=e=>{if(e.key=="Enter")tracer()};
+const prefixes=["k","h","da","","d","c","m"];
+function unites(){
+  const u=el("grandeur").value.split(",")[1];
+  for(const id of["de","vers"]){
+    el(id).innerHTML=prefixes.map((p,i)=>`<option value="${3-i}">${p+u}</option>`).join("");
+    el(id).value=id=="de"?"0":"-2";
+  }
+  convertir();
+}
+function convertir(){
+  const v=nb(el("val").value),d=Number(el("grandeur").value[0]);
+  el("conv").textContent=v===null||!Number.isFinite(v)?"Valeur non valide":`${txt(v)} ${el("de").selectedOptions[0].text} = ${txt(v*10**(d*(el("de").value-el("vers").value)))} ${el("vers").selectedOptions[0].text}`;
+}
+el("grandeur").onchange=unites;
+el("val").oninput=el("de").onchange=el("vers").onchange=convertir;
+el("pyt").onclick=()=>{
+  const[a,b,c]=["pa","pb","pc"].map(i=>nb(el(i).value));
+  const donnes=[a,b,c].filter(x=>x!==null);
+  let r="Saisissez exactement deux longueurs positives.";
+  if(donnes.length==2&&donnes.every(x=>x>0)){
+    if(c===null)r=`c = √(${txt(a*a+b*b)}) = ${txt(Math.hypot(a,b))}`;
+    else{
+      const k=a===null?b:a,d=c*c-k*k;
+      r=d>0?`${a===null?"a":"b"} = √(${txt(d)}) = ${txt(Math.sqrt(d))}`:"L'hypoténuse doit être le plus grand côté.";
+    }
+  }
+  el("res-pyt").textContent=r;
+};
+el("tirer").onclick=()=>{
+  const noms=el("liste").value.split("\n").map(l=>l.split(";")[0].trim()).filter(Boolean);
+  el("elu").textContent=noms.length?noms[Math.floor(Math.random()*noms.length)]:"Saisissez d'abord des noms dans « Notes de la classe ».";
+};
+tracer();unites();
+})();
+</script>
+<script>
+function enregistrer(nom,texte,type){
+  if(window.Android){window.Android.enregistrer(nom,texte);return}
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([texte],{type}));a.download=nom;a.click();
+}
+</script>
+<section class="outil" id="mes-chapitres">
+<h2>Ajouter mes chapitres</h2>
+<p>Primaire et lycée : un chapitre par ligne, sous la forme « Chapitre : notion ; notion ».</p>
+<label>Classe <select id="niv"><option value="cm2">CM2</option><option value="seconde">Seconde</option><option value="secondepro">Seconde Pro</option><option value="premiere">Première</option><option value="terminale">Terminale</option></select></label>
+<textarea id="chap" aria-label="Mes chapitres"></textarea>
+<button id="enr-chap">Enregistrer</button><p id="etat-chap" role="status"></p>
+</section>
+<script>
+(()=>{
+const el=i=>document.getElementById(i);
+let mes={};
+try{mes=JSON.parse(localStorage.getItem("mep_chap"))||{}}catch(e){}
+const bloc=document.createElement("div");
+function afficher(){
+  bloc.replaceChildren();
+  for(const o of el("niv").options){
+    const lignes=(mes[o.value]||"").split("\n").filter(l=>l.trim());
+    if(!lignes.length)continue;
+    const d=document.createElement("details"),s=document.createElement("summary"),ul=document.createElement("ul");
+    s.textContent=o.text+" : mes chapitres";d.append(s,ul);
+    lignes.forEach(l=>{const li=document.createElement("li");li.textContent=l;ul.append(li)});
+    bloc.append(d);
+  }
+}
+el("contenu").append(bloc);
+el("niv").onchange=()=>{el("chap").value=mes[el("niv").value]||"";el("etat-chap").textContent=""};
+el("enr-chap").onclick=()=>{
+  mes[el("niv").value]=el("chap").value;afficher();
+  try{localStorage.setItem("mep_chap",JSON.stringify(mes));el("etat-chap").textContent="Enregistré."}
+  catch(e){el("etat-chap").textContent="Affiché, mais non conservé par ce navigateur."}
+};
+const a=document.createElement("a");a.href="#mes-chapitres";a.textContent="Mes chapitres";el("barre").append(a);
+el("niv").onchange();afficher();
+})();
+</script>
+<style>
+#accueil{background:var(--carte);border:1px solid var(--trait);border-top:6px solid var(--lien);border-radius:8px;padding:1rem;margin:.8rem 0}
+#accueil h1{margin:0}
+#accueil h2{font-size:1.1rem;border:0;margin:1rem 0 .4rem}
+.tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.5rem}
+.tuiles a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:3.5rem;padding:.4rem;border:1px solid var(--trait);border-radius:8px;text-decoration:none;font-weight:600}
+.tuiles a:hover,.tuiles a:focus-visible{background:var(--lien);color:var(--carte)}
+</style>
+<script>
+(()=>{
+const h1=document.querySelector("body>h1"),intro=h1.nextElementSibling;
+const tuiles=l=>'<div class="tuiles">'+l.map(([i,n])=>`<a href="#${i}">${n}</a>`).join("")+'</div>';
+const bloc=document.createElement("section");bloc.id="accueil";
+h1.textContent="Mathématiques au CEG Massedena";
+intro.textContent="Ressources de cours et outils de classe. Internet est nécessaire pour ouvrir les pages Mathenpoche.";
+h1.before(bloc);bloc.append(h1,intro);
+bloc.insertAdjacentHTML("beforeend",
+ "<h2>Choisir une classe</h2>"+tuiles([["sixieme","6ème"],["cinquieme","5ème"],["quatrieme","4ème"],["troisieme","3ème"],["primaire","Primaire"],["lycee","Lycée"]])+
+ "<h2>Préparer et évaluer</h2>"+tuiles([["devoir","Devoir LaTeX"],["notes","Notes de classe"],["minuteur","Minuteur"],["tirage","Tirage au sort"]])+
+ "<h2>Calculer et réviser</h2>"+tuiles([["mental","Calcul mental"],["calculatrice","Calculatrice"],["traceur","Fonctions"],["pythagore","Pythagore"],["convertisseur","Convertisseur"],["formules","Aide-mémoire"]]));
+})();
+</script>
+</body>
+</html>
